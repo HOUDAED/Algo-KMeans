@@ -1,1 +1,36 @@
 ## The goal of this project is to implement a basic K-means clustering class and apply it to a dataset.
+
+ Implémentation de l'algorithme K-Means
+
+## Objectif
+
+Ce projet consiste à implémenter une classe de clustering **K-Means** à partir de zéro, puis à l'appliquer à un jeu de données.
+
+## Fonctionnalités attendues
+
+### Initialisation
+
+La classe doit permettre de configurer :
+
+- `n_clusters` : le nombre de groupes à créer ;
+- `random_state` : la graine utilisée pour garantir des résultats reproductibles ;
+- `tol` : la tolérance de convergence, fixée par défaut à `0.0001`.
+
+Les centroïdes doivent être initialisés aléatoirement à partir des données.
+
+### Entraînement avec `fit()`
+
+La méthode `fit()` prend un jeu de données en entrée et effectue les étapes suivantes :
+
+1. Assigne chaque observation au centroïde le plus proche avec la distance euclidienne.
+2. Calcule les nouveaux centroïdes à partir de la moyenne des observations de chaque groupe.
+3. Met à jour les centroïdes.
+4. Répète ces opérations jusqu'à ce que le déplacement des centroïdes soit inférieur à la tolérance définie.
+
+### Prédiction avec `predict()`
+
+La méthode `predict()` prend un jeu de données en entrée et retourne l'indice du groupe auquel appartient chaque observation.
+
+## Résultat
+
+Le modèle doit produire des étiquettes de clusters pour les données d'entraînement et permettre de prédire les étiquettes de nouvelles observations.
