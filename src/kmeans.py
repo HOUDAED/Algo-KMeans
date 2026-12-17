@@ -56,5 +56,15 @@ class KMeans:
     
             self.labels_ = np.argmin(self._squared_distances(X), axis=1)
             return self
-            
+
+    
+    def predict(self, X):
+            X = self._validate_data(X)
+            if self.centroids is None:
+                raise RuntimeError("Il faut appeler fit() avant predict()")
+            if X.shape[1] != self.centroids.shape[1]:
+                raise ValueError("X doit avoir le meme nombre de caracteristiques")
+    
+            return np.argmin(self._squared_distances(X), axis=1)
+                           
                 
