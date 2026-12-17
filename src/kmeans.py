@@ -25,4 +25,8 @@ class KMeans:
                 raise ValueError("X ne doit pas contenir NaN ou infinie")
             return X
     
-       
+    def _squared_distances(self, X):
+            differences = X[:, np.newaxis, :] - self.centroids[np.newaxis, :, :]
+            return np.sum(differences ** 2, axis=2)
+        
+           
