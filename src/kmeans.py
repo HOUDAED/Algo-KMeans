@@ -17,4 +17,12 @@ class KMeans:
         self.centroids = None
         self.labels_ = None
 
+    def _validate_data(self, X):
+            X = np.asarray(X, dtype=float)
+            if X.ndim != 2 or X.shape[0] == 0 or X.shape[1] == 0:
+                raise ValueError("X doit contenir au moins une observation en 2D")
+            if not np.isfinite(X).all():
+                raise ValueError("X ne doit pas contenir NaN ou infinie")
+            return X
     
+       
